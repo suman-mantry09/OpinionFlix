@@ -1,0 +1,13 @@
+📊 Model Accuracy Comparison:
+              Model  Accuracy
+               LSTM  0.742000
+                RNN  0.731000
+ Bidirectional LSTM  0.729200
+      TensorFlow NN  0.721210
+      Random Forest  0.657483
+Logistic Regression  0.505311
+        Naive Bayes  0.504216
+
+🏆 Best Model: LSTM
+✅ Accuracy: 0.7420
+📁 Saved as: best_model_lstm.keras
