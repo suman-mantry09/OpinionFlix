@@ -32,7 +32,7 @@ with open('data.pkl', 'rb') as pickle_file:
 # Model is neural network, so we load it differently
 from tensorflow import keras
 
-model = keras.models.load_model("best_model_tensorflow_nn.keras")
+model = keras.models.load_model("best_model_lstm.keras")
 
 # Define database models
 class User(db.Model):
