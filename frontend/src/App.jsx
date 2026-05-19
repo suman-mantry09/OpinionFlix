@@ -1,91 +1,37 @@
-// App.js
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import Movie from "./Movie";
-import MovieInfo from "./MovieInfo";
-import Header from "./Header";
-import Login from "./Login";
-import Register from "./Register";
-import { useState } from "react";
-import { useLocalStorageState } from "./useLocalStorageState.jsx";
-import "./App.css";
-
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider } from './context/AuthContext';
+import Layout from './components/layout/Layout';
+import Home from './pages/Home';
+import Search from './pages/Search';
+import MovieDetail from './pages/MovieDetail';
+import Dashboard from './pages/Dashboard';
+import MoodPicker from './pages/MoodPicker';
+import Profile from './pages/Profile';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 function App() {
-  const [userName, setUserName] = useLocalStorageState("", "username");
-
-  const [movieList, setMovieList] = useState([]);
   return (
-    <>
-      <Router>
-        <Routes>
-          <Route
-            path="/login"
-            element={
-              <>
-                <Login username={userName} setUsername={setUserName} />
-              </>
-            }
-          />
-          <Route
-            path="/register"
-            element={
-              <>
-                <Register username={userName} setUsername={setUserName} />
-              </>
-            }
-          />
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
+          <Routes>
+            {/* Auth pages - no layout */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
-          <Route
-            path="/movie"
-            element={
-              <>
-                {userName ? (
-                  <>
-                    <Header movieList={movieList} setMovieList={setMovieList} />
-                    <Movie
-                      movieList={movieList}
-                      setMovieList={setMovieList}
-                    />
-                  </>
-                ) : (
-                  <>
-                    <h1>Login First</h1>
-                  </>
-                )}
-              </>
-            }
-          />
-          <Route
-            path="/movie/search"
-            element={
-              <>
-                {userName ? (
-                  <>
-                    <Header movieList={movieList} setMovieList={setMovieList} />
-                  </>
-                ) : (
-                  <>
-                    <h1>Login First</h1>
-                  </>
-                )}
-              </>
-            }
-          />
-          <Route
-            path="/movie/:id"
-            element={
-              <>
-                {userName ? (
-                  <MovieInfo userName={userName} />
-                ) : (
-                  <h1>Login First</h1>
-                )}
-              </>
-            }
-          />
-        </Routes>
-      </Router>
-    </>
+            {/* Main pages - with layout */}
+            <Route path="/" element={<Layout><Home /></Layout>} />
+            <Route path="/search" element={<Layout><Search /></Layout>} />
+            <Route path="/movie/:id" element={<Layout><MovieDetail /></Layout>} />
+            <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
+            <Route path="/mood" element={<Layout><MoodPicker /></Layout>} />
+            <Route path="/profile" element={<Layout><Profile /></Layout>} />
+          </Routes>
+        </Router>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 
